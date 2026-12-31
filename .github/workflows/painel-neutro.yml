@@ -1,0 +1,31 @@
+name: Build painel neutro
+on:
+  push:
+    branches: [painel-neutro]
+    paths: ['painel-neutro/**', '.github/workflows/painel-neutro.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Build APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew -p painel-neutro --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painel-neutro-apk
+          path: painel-neutro/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
