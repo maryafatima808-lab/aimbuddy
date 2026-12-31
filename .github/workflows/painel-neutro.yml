@@ -1,4 +1,4 @@
-name: Build painel neutro
+name: Build KAUANZIN V2
 on:
   push:
     branches: [painel-neutro]
@@ -25,7 +25,7 @@ jobs:
           ./gradlew -p painel-neutro --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: painel-neutro-apk
+          name: KAUANZIN-V2-apk
           path: painel-neutro/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

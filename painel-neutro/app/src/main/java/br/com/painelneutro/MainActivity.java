@@ -22,7 +22,7 @@ public final class MainActivity extends Activity {
         layout.setPadding(32, 80, 32, 32);
         layout.setBackgroundColor(Color.rgb(244, 242, 250));
         TextView title = new TextView(this);
-        title.setText("Painel para jogos"); title.setTextSize(26); title.setTextColor(Color.rgb(80, 40, 135));
+        title.setText("KAUANZIN V2"); title.setTextSize(26); title.setTextColor(Color.rgb(80, 40, 135));
         layout.addView(title);
         TextView detail = new TextView(this);
         detail.setText("Abra o Free Fire com um pequeno painel flutuante. Não precisa de root. Não inclui aimbot, ESP ou leitura do jogo.");
